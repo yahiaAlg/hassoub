@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="x-poe-datastore-behavior" content="local_only" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BizKids - Learn Business the Fun Way!</title>
+    <style>
+      /* CSS Variables */
+      :root {
+        --primary-color: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary-color: #ec4899;
+        --accent-color: #f59e0b;
+        --success-color: #10b981;
+        --background: #f8fafc;
+        --surface: #ffffff;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --border-radius: 16px;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Reset & Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Header */
+      header {
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      header.scrolled {
+        box-shadow: var(--shadow-md);
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.75rem;
+        font-weight: 800;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        color: white;
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--text-primary);
+        border-radius: 3px;
+        transition: all 0.3s;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      /* Hero Section */
+      .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        min-height: 600px;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color),
+          var(--accent-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: fadeInUp 0.8s ease;
+      }
+
+      .hero-content p {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        animation: fadeInUp 0.8s ease 0.2s backwards;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        animation: fadeInUp 0.8s ease 0.4s backwards;
+      }
+
+      .hero-visual {
+        position: relative;
+        animation: fadeInRight 1s ease;
+      }
+
+      .hero-illustration {
+        width: 100%;
+        height: 500px;
+        background: linear-gradient(135deg, #e0e7ff, #fce7f3);
+        border-radius: var(--border-radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .floating-icon {
+        position: absolute;
+        font-size: 3rem;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .floating-icon:nth-child(1) {
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .floating-icon:nth-child(2) {
+        top: 20%;
+        right: 15%;
+        animation-delay: 1s;
+      }
+
+      .floating-icon:nth-child(3) {
+        bottom: 20%;
+        left: 15%;
+        animation-delay: 2s;
+      }
+
+      .floating-icon:nth-child(4) {
+        bottom: 15%;
+        right: 10%;
+        animation-delay: 1.5s;
+      }
+
+      .center-graphic {
+        font-size: 8rem;
+        opacity: 0.8;
+      }
+
+      /* Features Section */
+      .features {
+        background: var(--surface);
+        padding: 5rem 2rem;
+      }
+
+      .features-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .section-header p {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: var(--background);
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .feature-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-card:nth-child(1) .feature-icon {
+        background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      }
+
+      .feature-card:nth-child(2) .feature-icon {
+        background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      }
+
+      .feature-card:nth-child(3) .feature-icon {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+      }
+
+      .feature-card:nth-child(4) .feature-icon {
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      }
+
+      .feature-card:nth-child(5) .feature-icon {
+        background: linear-gradient(135deg, #e9d5ff, #d8b4fe);
+      }
+
+      .feature-card:nth-child(6) .feature-icon {
+        background: linear-gradient(135deg, #fed7aa, #fdba74);
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .feature-card p {
+        color: var(--text-secondary);
+      }
+
+      /* How It Works Section */
+      .how-it-works {
+        padding: 5rem 2rem;
+        background: linear-gradient(135deg, #f0f9ff, #fef3c7);
+      }
+
+      .how-it-works-container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .steps {
+        display: flex;
+        gap: 2rem;
+        margin-top: 3rem;
+        position: relative;
+      }
+
+      .step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+      }
+
+      .step-number {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin: 0 auto 1.5rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .step h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .step p {
+        color: var(--text-secondary);
+      }
+
+      .step::after {
+        content: "→";
+        position: absolute;
+        right: -1.5rem;
+        top: 30px;
+        font-size: 2rem;
+        color: var(--primary-color);
+      }
+
+      .step:last-child::after {
+        display: none;
+      }
+
+      /* Age Groups Section */
+      .age-groups {
+        padding: 5rem 2rem;
+        background: var(--surface);
+      }
+
+      .age-groups-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .age-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .age-card {
+        background: linear-gradient(135deg, var(--background), white);
+        padding: 2.5rem;
+        border-radius: var(--border-radius);
+        border: 2px solid transparent;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .age-card:hover {
+        border-color: var(--primary-color);
+        transform: scale(1.05);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .age-badge {
+        display: inline-block;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .age-card h3 {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .age-card ul {
+        list-style: none;
+        margin-top: 1.5rem;
+      }
+
+      .age-card li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+        color: var(--text-secondary);
+      }
+
+      .age-card li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--success-color);
+        font-weight: 800;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        padding: 5rem 2rem;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+      }
+
+      .testimonials-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .testimonial-card {
+        background: white;
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-md);
+      }
+
+      .testimonial-header {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .testimonial-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+
+      .testimonial-info h4 {
+        font-size: 1.125rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .testimonial-role {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+      }
+
+      .testimonial-text {
+        color: var(--text-secondary);
+        line-height: 1.8;
+        font-style: italic;
+      }
+
+      .stars {
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+      }
+
+      /* CTA Section */
+      .cta {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        padding: 5rem 2rem;
+        text-align: center;
+        color: white;
+      }
+
+      .cta h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      .cta .btn {
+        animation: pulse 2s infinite;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--text-primary);
+        color: white;
+        padding: 3rem 2rem 1rem;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h4 {
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        display: block;
+        padding: 0.5rem 0;
+        transition: color 0.3s;
+      }
+
+      .footer-section a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          right: -100%;
+          background: var(--surface);
+          width: 100%;
+          flex-direction: column;
+          padding: 2rem;
+          box-shadow: var(--shadow-lg);
+          transition: right 0.3s;
+        }
+
+        .nav-links.active {
+          right: 0;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 2rem 1rem;
+          min-height: auto;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .hero-illustration {
+          height: 300px;
+        }
+
+        .steps {
+          flex-direction: column;
+        }
+
+        .step::after {
+          content: "↓";
+          right: auto;
+          left: 50%;
+          transform: translateX(-50%);
+          top: auto;
+          bottom: -2rem;
+        }
+
+        .cta h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="header">
+      <nav>
+        <div class="logo">🚀 BizKids</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#age-groups">Age Groups</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="login.html" class="btn btn-secondary">Login</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Turn Your Kid Into a Future Business Leader!</h1>
+        <p>
+          Fun, interactive lessons teaching real business skills. From lemonade
+          stands to profit &amp; loss — learning has never been this exciting!
+        </p>
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn btn-primary">Start Free Today</a>
+          <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <div class="floating-icon">💰</div>
+          <div class="floating-icon">📊</div>
+          <div class="floating-icon">🎯</div>
+          <div class="floating-icon">🏆</div>
+          <div class="center-graphic">🎓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <div class="features-container">
+        <div class="section-header">
+          <h2>Why Kids Love BizKids</h2>
+          <p>
+            Learning business concepts through play, challenges, and real-world
+            simulations
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎮</div>
+            <h3>Interactive Games</h3>
+            <p>
+              Run virtual businesses, make decisions, and see results instantly.
+              Learning feels like playing!
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏅</div>
+            <h3>Earn Rewards</h3>
+            <p>
+              Collect badges, unlock achievements, and level up as you master
+              new business skills.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Age-Appropriate Content</h3>
+            <p>
+              Curriculum designed specifically for ages 7-14, growing with your
+              child's abilities.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Real-World Skills</h3>
+            <p>
+              Learn money management, profit calculation, budgeting, and
+              entrepreneurship fundamentals.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Track Progress</h3>
+            <p>
+              Parents can monitor learning milestones and celebrate achievements
+              together.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Fun Visuals</h3>
+            <p>
+              Colorful animations, engaging characters, and a kid-friendly
+              interface that makes learning exciting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="how-it-works-container">
+        <div class="section-header">
+          <h2>Get Started in 3 Simple Steps</h2>
+          <p>
+            Your child can begin their business education journey in just
+            minutes
+          </p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Create Account</h3>
+            <p>
+              Sign up with parent email and choose your child's age group for
+              personalized content.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Choose Learning Path</h3>
+            <p>
+              Select from money basics, entrepreneurship, or accounting — or
+              explore them all!
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Start Learning</h3>
+            <p>
+              Dive into interactive lessons, complete quizzes, and run business
+              simulations to earn rewards!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Age Groups Section -->
+    <section class="age-groups" id="age-groups">
+      <div class="age-groups-container">
+        <div class="section-header">
+          <h2>Perfect for Every Age</h2>
+          <p>Curriculum tailored to your child's development stage</p>
+        </div>
+        <div class="age-cards">
+          <div class="age-card">
+            <span class="age-badge">Ages 7-9</span>
+            <h3>Young Explorers</h3>
+            <p>
+              Introduction to money concepts through simple, visual lessons and
+              fun activities.
+            </p>
+            <ul>
+              <li>What is money?</li>
+              <li>Counting and basic math</li>
+              <li>Earning and saving</li>
+              <li>Simple lemonade stand game</li>
+            </ul>
+          </div>
+          <div class="age-card">
+            <span class="age-badge">Ages 10-12</span>
+            <h3>Junior Entrepreneurs</h3>
+            <p>
+              Build on basics with business concepts, budgeting, and real-world
+              scenarios.
+            </p>
+            <ul>
+              <li>Revenue and expenses</li>
+              <li>Creating a business plan</li>
+              <li>Marketing basics</li>
+              <li>Multi-day simulations</li>
+            </ul>
+          </div>
+          <div class="age-card">
+            <span class="age-badge">Ages 13-14</span>
+            <h3>Business Leaders</h3>
+            <p>
+              Advanced topics including accounting, profit analysis, and
+              strategic thinking.
+            </p>
+            <ul>
+              <li>Profit &amp; loss statements</li>
+              <li>Investment concepts</li>
+              <li>Competition strategies</li>
+              <li>Complex business scenarios</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+      <div class="testimonials-container">
+        <div class="section-header">
+          <h2>What Parents Are Saying</h2>
+          <p>Join thousands of families already learning with BizKids</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">SM</div>
+              <div class="testimonial-info">
+                <h4>Sarah Martinez</h4>
+                <div class="testimonial-role">Parent of 9-year-old</div>
+              </div>
+            </div>
+            <p class="testimonial-text">
+              "My daughter asks to play BizKids every day! She's learning about
+              money management without even realizing she's studying. The
+              lemonade stand game is her favorite!"
+            </p>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">JC</div>
+              <div class="testimonial-info">
+                <h4>James Chen</h4>
+                <div class="testimonial-role">Teacher, 5th Grade</div>
+              </div>
+            </div>
+            <p class="testimonial-text">
+              "I use BizKids in my classroom as a supplementary tool. The
+              progress tracking helps me see which students need extra help, and
+              the kids are genuinely excited about business concepts."
+            </p>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">EP</div>
+              <div class="testimonial-info">
+                <h4>Emily Patel</h4>
+                <div class="testimonial-role">Parent of 12-year-old</div>
+              </div>
+            </div>
+            <p class="testimonial-text">
+              "My son went from not understanding basic budgeting to creating
+              his own business plan for a neighborhood service. BizKids made it
+              click for him. Highly recommend!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <h2>Ready to Start the Adventure?</h2>
+      <p>
+        Join BizKids today and watch your child develop real business skills
+        while having fun!
+      </p>
+      <a href="signup.html" class="btn btn-primary">Start Free Trial</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>🚀 BizKids</h4>
+          <p>
+            Making business education fun and accessible for kids everywhere.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#age-groups">Age Groups</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Parent Guide</a></li>
+            <li><a href="#">Teacher Resources</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2024 BizKids. All rights reserved. Made with ❤️ for young
+          entrepreneurs.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking a link
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Header shadow on scroll
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href !== "#" && href !== "") {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        });
+      });
+
+      // Add entrance animations on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe feature cards
+      document
+        .querySelectorAll(".feature-card, .age-card, .testimonial-card")
+        .forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(30px)";
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(card);
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1628 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busy Bakery Boss - BizKids Learning Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #f97316;
+            --primary-dark: #ea580c;
+            --secondary-color: #fbbf24;
+            --accent-color: #ec4899;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --background: #fff7ed;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #fed7aa;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .game-header {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .game-title h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--surface);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 72px;
+            z-index: 99;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem 3rem;
+        }
+
+        /* Steps Container */
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            overflow-x: auto;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.125rem;
+            transition: all 0.3s;
+        }
+
+        .step-item.active .step-number {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step-item.completed .step-number {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .step-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .step-item.active .step-text {
+            color: var(--primary-color);
+        }
+
+        .step-connector {
+            flex: 1;
+            height: 2px;
+            background: var(--border-color);
+            margin: 0 0.5rem;
+        }
+
+        /* Game Panel */
+        .game-panel {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .panel-header {
+            margin-bottom: 2rem;
+        }
+
+        .panel-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .panel-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .education-note {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.1));
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .education-note-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Product Selection */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--background);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .product-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+        }
+
+        .product-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .product-icon {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .product-stats {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .product-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+        }
+
+        .stat-name {
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-weight: 700;
+        }
+
+        /* Ingredient Quality */
+        .quality-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .quality-card {
+            background: var(--background);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quality-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+        }
+
+        .quality-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quality-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .quality-modifier {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .quality-benefits {
+            text-align: left;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .quality-benefits li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Production Inputs */
+        .production-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .production-item {
+            background: var(--background);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .production-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .production-icon {
+            font-size: 2.5rem;
+        }
+
+        .production-info h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .production-details {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .production-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--primary-color);
+            background: var(--surface);
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .qty-btn:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .qty-display {
+            flex: 1;
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            padding: 0.5rem;
+            background: var(--surface);
+            border-radius: 8px;
+            min-width: 80px;
+        }
+
+        .production-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+        }
+
+        /* Constraints Display */
+        .constraints-panel {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .constraint-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .constraint-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .constraint-label {
+            font-weight: 700;
+        }
+
+        .constraint-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 50px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+
+        .constraint-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .constraint-fill.warning {
+            background: var(--warning-color);
+        }
+
+        .constraint-fill.danger {
+            background: var(--danger-color);
+        }
+
+        .constraint-value {
+            font-weight: 800;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-item {
+            background: var(--background);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .pricing-slider-container {
+            margin-top: 1rem;
+        }
+
+        .price-slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 50px;
+            background: var(--border-color);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .price-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            border: none;
+        }
+
+        .price-display {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .price-indicators {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .price-indicator {
+            text-align: center;
+            flex: 1;
+        }
+
+        .indicator-label {
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .indicator-value {
+            font-weight: 700;
+        }
+
+        /* Discount Strategy */
+        .discount-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .discount-card {
+            background: var(--background);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .discount-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .discount-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+        }
+
+        .discount-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .discount-name {
+            font-size: 1.125rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .discount-effect {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Schedule Options */
+        .schedule-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .schedule-card {
+            background: var(--background);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .schedule-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+        }
+
+        .schedule-time {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .schedule-hours {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .schedule-pros {
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        .schedule-pros li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1.25rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        /* Results Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            animation: modalSlideIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .day-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .result-card {
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .result-value.positive {
+            color: var(--success-color);
+        }
+
+        .result-value.negative {
+            color: var(--danger-color);
+        }
+
+        .inventory-status {
+            background: var(--background);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .inventory-title {
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .inventory-item {
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .inventory-product {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .inventory-count {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .inventory-age {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Final Results */
+        .final-summary {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .summary-stat {
+            text-align: center;
+        }
+
+        .summary-stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .performance-section {
+            margin-top: 2rem;
+        }
+
+        .performance-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .performance-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .performance-item {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .performance-label {
+            font-weight: 700;
+        }
+
+        .performance-bar {
+            flex: 1;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 50px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+
+        .performance-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+        }
+
+        .performance-value {
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .insights-section {
+            margin-top: 2rem;
+        }
+
+        .insight-card {
+            background: var(--surface);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .insight-icon {
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+        }
+
+        .insight-text {
+            display: inline;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 0 1rem 2rem;
+            }
+
+            .game-panel {
+                padding: 1.5rem;
+            }
+
+            .panel-title {
+                font-size: 1.5rem;
+            }
+
+            .products-grid,
+            .quality-options,
+            .schedule-options {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .steps-indicator {
+                overflow-x: auto;
+            }
+
+            .step-text {
+                display: none;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .day-results-grid,
+            .summary-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body>
+    <!-- Game Header -->
+    <header class="game-header">
+        <div class="header-content">
+            <div class="game-title">
+                <span style="font-size: 2.5rem;">🧁</span>
+                <h1>Busy Bakery Boss</h1>
+            </div>
+            <a href="games.html" class="back-link">
+                <span>←</span>
+                <span>Back to Games</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-label">Cash</div>
+                <div class="stat-value">
+                    <span>💵</span>
+                    <span id="cashDisplay">$150.00</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Day</div>
+                <div class="stat-value">
+                    <span>📅</span>
+                    <span id="dayDisplay">1/7</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Total Profit</div>
+                <div class="stat-value">
+                    <span>💰</span>
+                    <span id="profitDisplay">$0.00</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Items Sold</div>
+                <div class="stat-value">
+                    <span>🎂</span>
+                    <span id="itemsSoldDisplay">0</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Customer Rating</div>
+                <div class="stat-value">
+                    <span>⭐</span>
+                    <span id="ratingDisplay">5.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Steps Indicator -->
+        <div class="steps-indicator">
+            <div class="step-item active" id="step1Indicator">
+                <div class="step-number">1</div>
+                <div class="step-text">Choose Recipes</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step2Indicator">
+                <div class="step-number">2</div>
+                <div class="step-text">Set Production</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step3Indicator">
+                <div class="step-number">3</div>
+                <div class="step-text">Choose Quality</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step4Indicator">
+                <div class="step-number">4</div>
+                <div class="step-text">Set Prices</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step5Indicator">
+                <div class="step-number">5</div>
+                <div class="step-text">Discount Strategy</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-item" id="step6Indicator">
+                <div class="step-number">6</div>
+                <div class="step-text">Schedule</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Choose Recipes -->
+        <div id="step1" class="game-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">🍰 Choose Your Recipes</h2>
+                <p class="panel-description">Select 1-3 products to bake and sell. Each has different costs, shelf life, and appeal!</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card" onclick="toggleProduct('cupcakes')">
+                    <div class="product-icon">🧁</div>
+                    <div class="product-name">Cupcakes</div>
+                    <div class="product-stats">
+                        <div class="product-stat">
+                            <span class="stat-name">Cost:</span>
+                            <span class="stat-value">$0.75 each</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Baking Time:</span>
+                            <span class="stat-value">30 min/batch (12)</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Shelf Life:</span>
+                            <span class="stat-value">2 days</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Appeal:</span>
+                            <span class="stat-value">⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Suggested Price:</span>
+                            <span class="stat-value">$3.00 - $4.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="toggleProduct('cookies')">
+                    <div class="product-icon">🍪</div>
+                    <div class="product-name">Cookies</div>
+                    <div class="product-stats">
+                        <div class="product-stat">
+                            <span class="stat-name">Cost:</span>
+                            <span class="stat-value">$0.40 each</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Baking Time:</span>
+                            <span class="stat-value">20 min/batch (24)</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Shelf Life:</span>
+                            <span class="stat-value">4 days</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Appeal:</span>
+                            <span class="stat-value">⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Suggested Price:</span>
+                            <span class="stat-value">$1.50 - $2.50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="toggleProduct('bread')">
+                    <div class="product-icon">🍞</div>
+                    <div class="product-name">Artisan Bread</div>
+                    <div class="product-stats">
+                        <div class="product-stat">
+                            <span class="stat-name">Cost:</span>
+                            <span class="stat-value">$2.00 each</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Baking Time:</span>
+                            <span class="stat-value">90 min/batch (6)</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Shelf Life:</span>
+                            <span class="stat-value">1 day</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Appeal:</span>
+                            <span class="stat-value">⭐⭐⭐</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Suggested Price:</span>
+                            <span class="stat-value">$7.00 - $9.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="toggleProduct('brownies')">
+                    <div class="product-icon">🟫</div>
+                    <div class="product-name">Brownies</div>
+                    <div class="product-stats">
+                        <div class="product-stat">
+                            <span class="stat-name">Cost:</span>
+                            <span class="stat-value">$1.20 each</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Baking Time:</span>
+                            <span class="stat-value">40 min/batch (16)</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Shelf Life:</span>
+                            <span class="stat-value">3 days</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Appeal:</span>
+                            <span class="stat-value">⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="product-stat">
+                            <span class="stat-name">Suggested Price:</span>
+                            <span class="stat-value">$3.50 - $5.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-note">
+                <div class="education-note-icon">💡</div>
+                <div>
+                    <strong>Business Tip:</strong> Different products have different costs, times, and freshness windows! Choose a mix that balances profit potential with your time and budget.
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="goToStep(2)" id="step1NextBtn" disabled="">
+                    <span>Continue</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Set Production -->
+        <div id="step2" class="game-panel hidden">
+            <div class="panel-header">
+                <h2 class="panel-title">📊 Plan Your Production</h2>
+                <p class="panel-description">How many of each item will you bake today? Watch your time and budget!</p>
+            </div>
+
+            <div class="production-grid" id="productionGrid">
+                <!-- Production items will be added dynamically -->
+            </div>
+
+            <div class="constraints-panel">
+                <div class="constraint-item">
+                    <span class="constraint-label">🕐 Baking Time:</span>
+                    <div class="constraint-bar">
+                        <div class="constraint-fill" id="timeBar" style="width: 0%"></div>
+                    </div>
+                    <span class="constraint-value" id="timeUsed">0 / 360 min</span>
+                </div>
+                <div class="constraint-item">
+                    <span class="constraint-label">💵 Cost:</span>
+                    <div class="constraint-bar">
+                        <div class="constraint-fill" id="costBar" style="width: 0%"></div>
+                    </div>
+                    <span class="constraint-value" id="costUsed">$0.00 / $150.00</span>
+                </div>
+            </div>
+
+            <div class="education-note">
+                <div class="education-note-icon">💡</div>
+                <div>
+                    <strong>Production Planning:</strong> Make too little and you'll miss sales. Make too much and you'll waste ingredients. Find the right balance!
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="goToStep(1)">
+                    <span>←</span>
+                    <span>Back</span>
+                </button>
+                <button class="btn btn-primary" onclick="goToStep(3)" id="step2NextBtn" disabled="">
+                    <span>Continue</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Choose Quality -->
+        <div id="step3" class="game-panel hidden">
+            <div class="panel-header">
+                <h2 class="panel-title">✨ Choose Ingredient Quality</h2>
+                <p class="panel-description">Better ingredients cost more but can justify higher prices and build loyalty!</p>
+            </div>
+
+            <div class="quality-options">
+                <div class="quality-card" onclick="selectQuality('standard')">
+                    <div class="quality-icon">🥄</div>
+                    <div class="quality-name">Standard</div>
+                    <div class="quality-modifier">Base Cost</div>
+                    <ul class="quality-benefits">
+                        <li>Normal taste</li>
+                        <li>Standard customer satisfaction</li>
+                        <li>Good for budget-conscious</li>
+                    </ul>
+                </div>
+
+                <div class="quality-card" onclick="selectQuality('organic')">
+                    <div class="quality-icon">🌿</div>
+                    <div class="quality-name">Organic</div>
+                    <div class="quality-modifier">+50% Cost</div>
+                    <ul class="quality-benefits">
+                        <li>Premium organic taste</li>
+                        <li>"Organic" marketing appeal</li>
+                        <li>+30% price tolerance</li>
+                        <li>Attracts health-conscious customers</li>
+                    </ul>
+                </div>
+
+                <div class="quality-card" onclick="selectQuality('premium')">
+                    <div class="quality-icon">👨‍🍳</div>
+                    <div class="quality-name">Premium</div>
+                    <div class="quality-modifier">+40% Cost</div>
+                    <ul class="quality-benefits">
+                        <li>Excellent gourmet taste</li>
+                        <li>"Gourmet" brand appeal</li>
+                        <li>+25% price tolerance</li>
+                        <li>Word-of-mouth bonus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="education-note">
+                <div class="education-note-icon">💡</div>
+                <div>
+                    <strong>Quality Matters:</strong> Better ingredients cost more but let you charge higher prices. Calculate if the premium is worth it for your strategy!
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="goToStep(2)">
+                    <span>←</span>
+                    <span>Back</span>
+                </button>
+                <button class="btn btn-primary" onclick="goToStep(4)" id="step3NextBtn" disabled="">
+                    <span>Continue</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Set Prices -->
+        <div id="step4" class="game-panel hidden">
+            <div class="panel-header">
+                <h2 class="panel-title">💰 Set Your Prices</h2>
+                <p class="panel-description">Find the sweet spot - not too high, not too low!</p>
+            </div>
+
+            <div class="pricing-grid" id="pricingGrid">
+                <!-- Pricing items will be added dynamically -->
+            </div>
+
+            <div class="education-note">
+                <div class="education-note-icon">💡</div>
+                <div>
+                    <strong>Pricing Strategy:</strong> Higher prices mean more profit per sale, but fewer customers. Lower prices attract more buyers but reduce margins. Watch the indicators!
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="goToStep(3)">
+                    <span>←</span>
+                    <span>Back</span>
+                </button>
+                <button class="btn btn-primary" onclick="goToStep(5)">
+                    <span>Continue</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5: Discount Strategy -->
+        <div id="step5" class="game-panel hidden">
+            <div class="panel-header">
+                <h2 class="panel-title">🏷️ Day-Old Discount Strategy</h2>
+                <p class="panel-description">How will you handle items that don't sell on the first day?</p>
+            </div>
+
+            <div class="discount-options">
+                <div class="discount-card" onclick="selectDiscount('throwaway')">
+                    <div class="discount-icon">🗑️</div>
+                    <div class="discount-name">Throw Away</div>
+                    <div class="discount-effect">Maintain premium brand image<br>0% recovery</div>
+                </div>
+
+                <div class="discount-card" onclick="selectDiscount('half')">
+                    <div class="discount-icon">💵</div>
+                    <div class="discount-name">50% Off</div>
+                    <div class="discount-effect">Move most inventory<br>~70% recovery rate</div>
+                </div>
+
+                <div class="discount-card" onclick="selectDiscount('clearance')">
+                    <div class="discount-icon">🔥</div>
+                    <div class="discount-name">75% Off</div>
+                    <div class="discount-effect">Clear all inventory<br>~90% recovery rate</div>
+                </div>
+
+                <div class="discount-card" onclick="selectDiscount('donate')">
+                    <div class="discount-icon">❤️</div>
+                    <div class="discount-name">Donate</div>
+                    <div class="discount-effect">No revenue but<br>+20% customer loyalty tomorrow</div>
+                </div>
+            </div>
+
+            <div class="education-note">
+                <div class="education-note-icon">💡</div>
+                <div>
+                    <strong>Freshness Management:</strong> Fresh food has a shelf life. Discounting saves some revenue from waste, but affects your brand. Choose wisely!
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="goToStep(4)">
+                    <span>←</span>
+                    <span>Back</span>
+                </button>
+                <button class="btn btn-primary" onclick="goToStep(6)" id="step5NextBtn" disabled="">
+                    <span>Continue</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 6: Operating Schedule -->
+        <div id="step6" class="game-panel hidden">
+            <div class="panel-header">
+                <h2 class="panel-title">⏰ Choose Your Schedule</h2>
+                <p class="panel-description">When will your bakery be open?</p>
+            </div>
+
+            <div class="schedule-options">
+                <div class="schedule-card" onclick="selectSchedule('morning')">
+                    <div class="schedule-time">🌅 Morning Only</div>
+                    <div class="schedule-hours">6:00 AM - 12:00 PM</div>
+                    <ul class="schedule-pros">
+                        <li>Catch breakfast crowd</li>
+                        <li>Fresh items highly valued</li>
+                        <li>Limited operating hours</li>
+                        <li>30-50 customers</li>
+                    </ul>
+                </div>
+
+                <div class="schedule-card" onclick="selectSchedule('afternoon')">
+                    <div class="schedule-time">☀️ Afternoon Only</div>
+                    <div class="schedule-hours">12:00 PM - 6:00 PM</div>
+                    <ul class="schedule-pros">
+                        <li>Lunch and after-school crowd</li>
+                        <li>Mix of buyers</li>
+                        <li>Limited operating hours</li>
+                        <li>40-70 customers</li>
+                    </ul>
+                </div>
+
+                <div class="schedule-card" onclick="selectSchedule('allday')">
+                    <div class="schedule-time">🌞 All Day</div>
+                    <div class="schedule-hours">6:00 AM - 6:00 PM</div>
+                    <ul class="schedule-pros">
+                        <li>Maximum exposure</li>
+                        <li>All customer segments</li>
+                        <li>Requires assistant (+$30/day)</li>
+                        <li>70-120 customers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="education-note">
+                <div class="education-note-icon">💡</div>
+                <div>
+                    <strong>Timing Matters:</strong> Different schedules reach different customers. Longer hours mean more sales potential but higher costs. Balance revenue and expenses!
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="goToStep(5)">
+                    <span>←</span>
+                    <span>Back</span>
+                </button>
+                <button class="btn btn-primary" onclick="startDay()" id="step6NextBtn" disabled="">
+                    <span>🎬 Start Day!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Results Modal -->
+    <div class="modal" id="dayResultsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon" id="dayResultIcon">🎉</div>
+                <h2 class="modal-title" id="dayResultTitle">Day 1 Complete!</h2>
+                <p id="dayResultMessage" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="day-results-grid">
+                <div class="result-card">
+                    <div class="result-label">Revenue</div>
+                    <div class="result-value positive" id="dayRevenue">$0.00</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Expenses</div>
+                    <div class="result-value" id="dayExpenses">$0.00</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Daily Profit</div>
+                    <div class="result-value" id="dayProfit">$0.00</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Items Sold</div>
+                    <div class="result-value" id="dayItemsSold">0</div>
+                </div>
+            </div>
+
+            <div class="inventory-status">
+                <div class="inventory-title">📦 Remaining Inventory</div>
+                <div class="inventory-grid" id="remainingInventory">
+                    <!-- Inventory items will be added dynamically -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="endGame()" id="endGameBtn" style="display: none;">
+                    <span>🏁 End Game</span>
+                </button>
+                <button class="btn btn-primary" onclick="nextDay()">
+                    <span>Next Day</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Results Modal -->
+    <div class="modal" id="finalResultsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">🏆</div>
+                <h2 class="modal-title">Week Complete!</h2>
+                <p style="color: var(--text-secondary);">Here's how your bakery performed over the week</p>
+            </div>
+
+            <div class="final-summary">
+                <div class="summary-stats">
+                    <div class="summary-stat">
+                        <div class="summary-stat-label">Total Profit</div>
+                        <div class="summary-stat-value" id="finalProfit">$0.00</div>
+                    </div>
+                    <div class="summary-stat">
+                        <div class="summary-stat-label">Items Sold</div>
+                        <div class="summary-stat-value" id="finalItemsSold">0</div>
+                    </div>
+                    <div class="summary-stat">
+                        <div class="summary-stat-label">Avg Rating</div>
+                        <div class="summary-stat-value" id="finalRating">0.0⭐</div>
+                    </div>
+                    <div class="summary-stat">
+                        <div class="summary-stat-label">Waste Rate</div>
+                        <div class="summary-stat-value" id="finalWaste">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="performance-section">
+                <h3 class="performance-title">Performance Analysis</h3>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <span class="performance-label">Profitability</span>
+                        <div class="performance-bar">
+                            <div class="performance-fill" id="profitBar" style="width: 0%"></div>
+                        </div>
+                        <span class="performance-value" id="profitScore">0/100</span>
+                    </div>
+                    <div class="performance-item">
+                        <span class="performance-label">Efficiency</span>
+                        <div class="performance-bar">
+                            <div class="performance-fill" id="efficiencyBar" style="width: 0%"></div>
+                        </div>
+                        <span class="performance-value" id="efficiencyScore">0/100</span>
+                    </div>
+                    <div class="performance-item">
+                        <span class="performance-label">Planning</span>
+                        <div class="performance-bar">
+                            <div class="performance-fill" id="planningBar" style="width: 0%"></div>
+                        </div>
+                        <span class="performance-value" id="planningScore">0/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-section">
+                <h3 class="performance-title">Key Insights</h3>
+                <div id="insightsContainer">
+                    <!-- Insights will be added dynamically -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="window.location.href='games.html'">
+                    <span>← Back to Games</span>
+                </button>
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <span>🔄 Play Again</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="bakery-game.js"></script>
+
+
+</body></html>

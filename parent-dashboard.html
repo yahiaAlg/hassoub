@@ -1,0 +1,1558 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - BizKids Learning Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #ec4899;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #3b82f6;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --border-radius: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .parent-badge {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+
+        /* Child Selector */
+        .child-selector {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .child-selector label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .child-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            min-width: 200px;
+            transition: border-color 0.3s;
+        }
+
+        .child-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .add-child-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--success-color), #059669);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-child-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card:nth-child(1) .stat-icon {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .stat-change.positive {
+            color: var(--success-color);
+        }
+
+        .stat-change.negative {
+            color: var(--danger-color);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .view-all-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .view-all-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Progress Chart */
+        .progress-chart {
+            height: 300px;
+            background: var(--background);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 1rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--primary-color), var(--primary-dark));
+            border-radius: 8px 8px 0 0;
+            transition: height 1s ease;
+            position: relative;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+        }
+
+        .bar-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Learning Paths */
+        .paths-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .path-item {
+            padding: 1.25rem;
+            background: var(--background);
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .path-item:hover {
+            transform: translateX(4px);
+        }
+
+        .path-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .path-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .path-icon-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .path-item:nth-child(1) .path-icon-small {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .path-item:nth-child(2) .path-icon-small {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        }
+
+        .path-item:nth-child(3) .path-icon-small {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .path-details h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .path-details p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .path-percentage {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .progress-bar-container {
+            height: 6px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            transition: width 1s ease;
+        }
+
+        /* Recent Activity */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 12px;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .activity-item:nth-child(odd) .activity-icon {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        }
+
+        .activity-item:nth-child(even) .activity-icon {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .activity-content h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-content p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* Goals Section */
+        .goals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .goal-item {
+            padding: 1.25rem;
+            background: var(--background);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .goal-item.completed {
+            border-left-color: var(--success-color);
+            opacity: 0.7;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .goal-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .goal-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .goal-status.in-progress {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .goal-status.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .goal-progress {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Time Limits */
+        .time-limit-card {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .time-limit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .time-limit-header h4 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .time-used {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--warning-color);
+        }
+
+        .time-limit-bar {
+            height: 8px;
+            background: rgba(245, 158, 11, 0.2);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-limit-fill {
+            height: 100%;
+            background: var(--warning-color);
+            border-radius: 50px;
+            transition: width 1s ease;
+        }
+
+        .time-limit-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Insights */
+        .insights-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .insight-card {
+            padding: 1.25rem;
+            border-radius: 12px;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .insight-card.success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        }
+
+        .insight-card.info {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .insight-card.warning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .insight-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .insight-content h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .insight-content p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Controls */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .control-item {
+            padding: 1.25rem;
+            background: var(--background);
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .control-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 56px;
+            height: 32px;
+            background: var(--border-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--success-color);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--background);
+            border-color: var(--primary-color);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Reports */
+        .report-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .report-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border-color);
+            background: var(--surface);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .report-btn.active {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* Achievements Preview */
+        .achievements-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .achievement-mini {
+            text-align: center;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: 12px;
+        }
+
+        .achievement-mini-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-mini h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-mini p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .child-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .child-select {
+                width: 100%;
+            }
+
+            .report-selector {
+                flex-direction: column;
+            }
+
+            .achievements-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--background);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: background 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="dashboard.html" class="logo">🚀 BizKids</a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Parent Dashboard</a></li>
+                <li><a href="#">Reports</a></li>
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Resources</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="parent-badge">
+                    <span>👨‍👩‍👧</span>
+                    <span>Parent</span>
+                </div>
+                <div class="user-avatar">MK</div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Parent Dashboard</h1>
+            <p>Monitor and support your child's learning journey</p>
+        </div>
+
+        <!-- Child Selector -->
+        <div class="child-selector">
+            <label for="childSelect">Viewing progress for:</label>
+            <select id="childSelect" class="child-select" onchange="switchChild()">
+                <option value="sarah">Sarah Kim (Age 12)</option>
+                <option value="alex">Alex Kim (Age 10)</option>
+            </select>
+            <button class="add-child-btn" onclick="openAddChildModal()">
+                <span>➕</span>
+                <span>Add Child</span>
+            </button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-label">Lessons Completed</div>
+                <div class="stat-value">12</div>
+                <div class="stat-change positive">
+                    <span>↑</span>
+                    <span>+3 this week</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-label">Current Level</div>
+                <div class="stat-value">Level 5</div>
+                <div class="stat-change positive">
+                    <span>↑</span>
+                    <span>Leveled up!</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-value">7 Days</div>
+                <div class="stat-change positive">
+                    <span>↑</span>
+                    <span>Best streak!</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-label">Time This Week</div>
+                <div class="stat-value">3.5 hrs</div>
+                <div class="stat-change positive">
+                    <span>↑</span>
+                    <span>+0.5 hrs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Weekly Progress Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Weekly Progress</h2>
+                        <div class="report-selector">
+                            <button class="report-btn active">This Week</button>
+                            <button class="report-btn">Last Week</button>
+                            <button class="report-btn">This Month</button>
+                        </div>
+                    </div>
+                    <div class="progress-chart">
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 80%">
+                                <div class="bar-value">45m</div>
+                            </div>
+                            <div class="bar-label">Mon</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 60%">
+                                <div class="bar-value">30m</div>
+                            </div>
+                            <div class="bar-label">Tue</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 40%">
+                                <div class="bar-value">20m</div>
+                            </div>
+                            <div class="bar-label">Wed</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 70%">
+                                <div class="bar-value">35m</div>
+                            </div>
+                            <div class="bar-label">Thu</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 90%">
+                                <div class="bar-value">50m</div>
+                            </div>
+                            <div class="bar-label">Fri</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 100%">
+                                <div class="bar-value">60m</div>
+                            </div>
+                            <div class="bar-label">Sat</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 50%">
+                                <div class="bar-value">25m</div>
+                            </div>
+                            <div class="bar-label">Sun</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Paths Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Learning Paths</h2>
+                        <a href="#" class="view-all-link">View All</a>
+                    </div>
+                    <div class="paths-list">
+                        <div class="path-item">
+                            <div class="path-top">
+                                <div class="path-info">
+                                    <div class="path-icon-small">💰</div>
+                                    <div class="path-details">
+                                        <h3>Money Management Basics</h3>
+                                        <p>8 of 12 lessons completed</p>
+                                    </div>
+                                </div>
+                                <div class="path-percentage">67%</div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="path-item">
+                            <div class="path-top">
+                                <div class="path-info">
+                                    <div class="path-icon-small">💼</div>
+                                    <div class="path-details">
+                                        <h3>Starting a Business</h3>
+                                        <p>3 of 8 lessons completed</p>
+                                    </div>
+                                </div>
+                                <div class="path-percentage">38%</div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 38%"></div>
+                            </div>
+                        </div>
+                        <div class="path-item">
+                            <div class="path-top">
+                                <div class="path-info">
+                                    <div class="path-icon-small">📊</div>
+                                    <div class="path-details">
+                                        <h3>Understanding the Stock Market</h3>
+                                        <p>1 of 10 lessons completed</p>
+                                    </div>
+                                </div>
+                                <div class="path-percentage">10%</div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Activity</h2>
+                        <a href="#" class="view-all-link">View All</a>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-content">
+                                <h4>Completed: Earning Money</h4>
+                                <p>Scored 95% on quiz</p>
+                            </div>
+                            <div class="activity-time">2h ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">🏆</div>
+                            <div class="activity-content">
+                                <h4>Earned: Money Master Badge</h4>
+                                <p>Completed 5 lessons in a row</p>
+                            </div>
+                            <div class="activity-time">1d ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">⭐</div>
+                            <div class="activity-content">
+                                <h4>Level Up: Reached Level 5</h4>
+                                <p>Earned 2,450 total XP</p>
+                            </div>
+                            <div class="activity-time">2d ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">🎮</div>
+                            <div class="activity-content">
+                                <h4>Played: Lemonade Stand</h4>
+                                <p>Earned 150 XP</p>
+                            </div>
+                            <div class="activity-time">3d ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Achievements</h2>
+                        <a href="#" class="view-all-link">View All (12)</a>
+                    </div>
+                    <div class="achievements-preview">
+                        <div class="achievement-mini">
+                            <div class="achievement-mini-icon">🔥</div>
+                            <h4>Week Warrior</h4>
+                            <p>7 day streak</p>
+                        </div>
+                        <div class="achievement-mini">
+                            <div class="achievement-mini-icon">📚</div>
+                            <h4>Quick Learner</h4>
+                            <p>5 lessons</p>
+                        </div>
+                        <div class="achievement-mini">
+                            <div class="achievement-mini-icon">⭐</div>
+                            <h4>Rising Star</h4>
+                            <p>Level 5</p>
+                        </div>
+                        <div class="achievement-mini">
+                            <div class="achievement-mini-icon">💰</div>
+                            <h4>Money Master</h4>
+                            <p>Complete basics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Goals & Milestones -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Goals &amp; Milestones</h2>
+                        <a href="#" class="view-all-link" onclick="openSetGoalModal()">Set New Goal</a>
+                    </div>
+                    <div class="goals-list">
+                        <div class="goal-item">
+                            <div class="goal-header">
+                                <div class="goal-title">Complete Money Basics</div>
+                                <div class="goal-status in-progress">In Progress</div>
+                            </div>
+                            <div class="goal-progress">8 of 12 lessons (67%)</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-header">
+                                <div class="goal-title">Maintain 7-day Streak</div>
+                                <div class="goal-status in-progress">In Progress</div>
+                            </div>
+                            <div class="goal-progress">7 of 7 days (100%)</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item completed">
+                            <div class="goal-header">
+                                <div class="goal-title">Reach Level 5</div>
+                                <div class="goal-status completed">Completed</div>
+                            </div>
+                            <div class="goal-progress">Level 5 achieved! 🎉</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Limits -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Screen Time</h2>
+                        <a href="#" class="view-all-link" onclick="openTimeLimitModal()">Adjust</a>
+                    </div>
+                    <div class="time-limit-card">
+                        <div class="time-limit-header">
+                            <h4>Daily Limit</h4>
+                            <div class="time-used">3.5 / 4.0 hrs</div>
+                        </div>
+                        <div class="time-limit-bar">
+                            <div class="time-limit-fill" style="width: 88%"></div>
+                        </div>
+                        <div class="time-limit-text">30 minutes remaining today</div>
+                    </div>
+                    <div class="time-limit-card" style="background: linear-gradient(135d, #dbeafe, #bfdbfe);">
+                        <div class="time-limit-header">
+                            <h4>Weekly Limit</h4>
+                            <div class="time-used" style="color: var(--info-color);">12 / 20 hrs</div>
+                        </div>
+                        <div class="time-limit-bar" style="background: rgba(59, 130, 246, 0.2);">
+                            <div class="time-limit-fill" style="width: 60%; background: var(--info-color);"></div>
+                        </div>
+                        <div class="time-limit-text">8 hours remaining this week</div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>AI Insights</h2>
+                    </div>
+                    <div class="insights-list">
+                        <div class="insight-card success">
+                            <div class="insight-icon">🎯</div>
+                            <div class="insight-content">
+                                <h4>Strong Focus!</h4>
+                                <p>Sarah shows exceptional focus in money management topics. Consider expanding to entrepreneurship next.</p>
+                            </div>
+                        </div>
+                        <div class="insight-card info">
+                            <div class="insight-icon">📊</div>
+                            <div class="insight-content">
+                                <h4>Learning Pattern</h4>
+                                <p>Peak learning time: 4-6 PM on weekdays. Engagement is 40% higher during this window.</p>
+                            </div>
+                        </div>
+                        <div class="insight-card warning">
+                            <div class="insight-icon">💡</div>
+                            <div class="insight-content">
+                                <h4>Suggestion</h4>
+                                <p>Sarah hasn't practiced interactive games this week. Games boost retention by 35%.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parental Controls -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Parental Controls</h2>
+                    </div>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <div class="control-info">
+                                <h4>Content Filter</h4>
+                                <p>Age-appropriate only</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-info">
+                                <h4>Progress Reports</h4>
+                                <p>Weekly email updates</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-info">
+                                <h4>Session Alerts</h4>
+                                <p>Notify at time limits</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-info">
+                                <h4>Achievement Notify</h4>
+                                <p>Get notified instantly</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Child Modal -->
+    <div id="addChildModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Child Profile</h2>
+                <button class="close-modal" onclick="closeModal('addChildModal')">✕</button>
+            </div>
+            <form onsubmit="addChild(event)">
+                <div class="form-group">
+                    <label for="childName">Child's Name</label>
+                    <input type="text" id="childName" placeholder="Enter child's name" required="">
+                </div>
+                <div class="form-group">
+                    <label for="childAge">Age</label>
+                    <select id="childAge" required="">
+                        <option value="">Select age</option>
+                        <option value="6">6 years old</option>
+                        <option value="7">7 years old</option>
+                        <option value="8">8 years old</option>
+                        <option value="9">9 years old</option>
+                        <option value="10">10 years old</option>
+                        <option value="11">11 years old</option>
+                        <option value="12">12 years old</option>
+                        <option value="13">13 years old</option>
+                        <option value="14">14 years old</option>
+                        <option value="15">15 years old</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="childUsername">Username</label>
+                    <input type="text" id="childUsername" placeholder="Create a username" required="">
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Add Child</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addChildModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Set Goal Modal -->
+    <div id="setGoalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Set New Goal</h2>
+                <button class="close-modal" onclick="closeModal('setGoalModal')">✕</button>
+            </div>
+            <form onsubmit="setGoal(event)">
+                <div class="form-group">
+                    <label for="goalType">Goal Type</label>
+                    <select id="goalType" required="">
+                        <option value="">Select goal type</option>
+                        <option value="lesson">Complete Lessons</option>
+                        <option value="path">Finish Learning Path</option>
+                        <option value="streak">Maintain Streak</option>
+                        <option value="level">Reach Level</option>
+                        <option value="time">Learning Time</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="goalTarget">Target</label>
+                    <input type="text" id="goalTarget" placeholder="e.g., 5 lessons, Level 10, 7 days" required="">
+                </div>
+                <div class="form-group">
+                    <label for="goalDeadline">Deadline (Optional)</label>
+                    <input type="date" id="goalDeadline">
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Set Goal</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('setGoalModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Time Limit Modal -->
+    <div id="timeLimitModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adjust Screen Time</h2>
+                <button class="close-modal" onclick="closeModal('timeLimitModal')">✕</button>
+            </div>
+            <form onsubmit="setTimeLimit(event)">
+                <div class="form-group">
+                    <label for="dailyLimit">Daily Limit (hours)</label>
+                    <input type="number" id="dailyLimit" min="0" max="8" step="0.5" value="4" required="">
+                </div>
+                <div class="form-group">
+                    <label for="weeklyLimit">Weekly Limit (hours)</label>
+                    <input type="number" id="weeklyLimit" min="0" max="40" step="1" value="20" required="">
+                </div>
+                <div class="form-group">
+                    <label for="breakReminder">Break Reminder (minutes)</label>
+                    <input type="number" id="breakReminder" min="15" max="120" step="15" value="60">
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('timeLimitModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Switch Child
+        function switchChild() {
+            const select = document.getElementById('childSelect');
+            const childName = select.options[select.selectedIndex].text.split(' (')[0];
+            alert(`Switched to ${childName}'s dashboard. Data will update accordingly.`);
+            // In a real app, this would load different data
+        }
+
+        // Toggle Switch
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Modal Functions
+        function openAddChildModal() {
+            document.getElementById('addChildModal').classList.add('active');
+        }
+
+        function openSetGoalModal() {
+            document.getElementById('setGoalModal').classList.add('active');
+        }
+
+        function openTimeLimitModal() {
+            document.getElementById('timeLimitModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Form Submissions
+        function addChild(event) {
+            event.preventDefault();
+            const name = document.getElementById('childName').value;
+            alert(`Child profile for ${name} has been created! 🎉`);
+            closeModal('addChildModal');
+        }
+
+        function setGoal(event) {
+            event.preventDefault();
+            const type = document.getElementById('goalType').value;
+            const target = document.getElementById('goalTarget').value;
+            alert(`Goal set: ${type} - ${target} 🎯`);
+            closeModal('setGoalModal');
+        }
+
+        function setTimeLimit(event) {
+            event.preventDefault();
+            const daily = document.getElementById('dailyLimit').value;
+            const weekly = document.getElementById('weeklyLimit').value;
+            alert(`Time limits updated!\nDaily: ${daily}hrs, Weekly: ${weekly}hrs ⏰`);
+            closeModal('timeLimitModal');
+        }
+
+        // Close modals on background click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Animate charts on load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = targetHeight;
+                }, 300);
+            });
+
+            const progressBars = document.querySelectorAll('.progress-bar, .time-limit-fill');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        });
+
+        // Report selector buttons
+        document.querySelectorAll('.report-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.report-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+
+</body></html>
